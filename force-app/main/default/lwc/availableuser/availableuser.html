@@ -1,0 +1,17 @@
+<template>
+    <ul>
+        <template for:each={AllUsers} for:item="users">
+            <div key={users.Id} class="card1">
+                <img src={users.SmallPhotoUrl}><a onclick={NavigateToPeople} name={users.Id}
+                    class="slds-m-top_none slds-m-left_small">{users.Name}</a>
+                <p class="slds-text-body_small  slds-text-color_weak slds-text-font_monospace txt">{users.User_Role__c}
+                </p>
+                <div class="slds-clearfix">
+                    <lightning-button variant="success" title="Action to message" label="Message" name={users.Id}
+                        class="MsgBtn" onclick={openInbox}></lightning-button>
+                </div>
+            </div>
+
+        </template>
+    </ul>
+</template>
