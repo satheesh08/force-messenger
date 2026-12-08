@@ -1,0 +1,25 @@
+.lgc-bg {
+    background-color: rgb(242, 242, 242);
+}
+
+.lgc-bg-inverse {
+    background-color: rgb(22, 50, 92);
+}
+
+.card1 {
+    padding: 10px;
+    background-color: white;
+    margin-top: 6px;
+    border-radius: 0.2rem;
+}
+
+.DivCls {
+    display: flex;
+    gap: 0.25rem;
+    align-items: flex-start;
+}
+
+.scrollable {
+    height: 350px;
+    overflow-y: auto;
+}
