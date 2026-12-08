@@ -78,3 +78,9 @@ force-app/
     └── objects/
         └── Message_Pool__e/
 ```
+
+<img width="451" height="280" alt="image" src="https://github.com/user-attachments/assets/eec256f0-29d9-4356-a066-0c53bab4d5cb" />
+
+<img width="462" height="312" alt="image" src="https://github.com/user-attachments/assets/29f623c0-8ad1-499e-b89c-10585e252856" />
+
+
