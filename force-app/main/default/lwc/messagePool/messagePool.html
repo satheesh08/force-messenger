@@ -1,0 +1,46 @@
+<template>
+    <template if:true={showAllUsers}>
+        <c-availableuser onopeninbox={handleOpenInbox}></c-availableuser>
+    </template>
+
+    <template if:false={showAllUsers}>
+        <div class="slds-p-around_medium lgc-bg">
+            <template if:true={userAvailable}>
+                <template for:each={userAvailable} for:item="user">
+                    <div class="DivCls" key={user.Id}>
+                        <lightning-icon class="slds-m-top_xx-small" style="cursor: pointer;" onclick={BackToAvailaUser}
+                            icon-name="utility:back" size="small" alternative-text="back">
+                        </lightning-icon>
+                        <lightning-tile label={user.Name} type="media" onclick={NavigateToPeople} name={user.Id}
+                            class="ButtonCls2">
+                            <lightning-avatar slot="media" class="ButtonCls" src={user.SmallPhotoUrl}
+                                fallback-icon-name="standard:person_account" alternative-text={user.Name}>
+                            </lightning-avatar>
+                        </lightning-tile>
+                    </div>
+                </template>
+            </template>
+        </div>
+        <div style="display: flex; align-items: flex-start;">
+            <lightning-input type="text" label="Message" variant="label-hidden" placeholder="Message" maxlength="255"
+                onchange={messageChange} class="slds-m-top_small" style="width: 100%;"></lightning-input>
+            <lightning-icon class="slds-m-top_medium slds-m-left_medium" icon-name="utility:send" size="small"
+                variant="base" style="cursor: pointer;" alternative-text="send" onclick={send}>
+            </lightning-icon>
+        </div>
+        <template if:true={inboxMsg}>
+            <ul class="scrollable">
+                <template for:each={inboxMsg} for:item="msg">
+                    <div key={msg.Id} class="card1">
+                        <b class="slds-text-body_small">{msg.senderName}</b>
+                        <p class="slds-text-body_small  slds-text-color_weak slds-text-font_monospace">
+                            {msg.formattedDate}
+                        </p>
+                        <br>
+                        <p>{msg.Message__c}</p>
+                    </div>
+                </template>
+            </ul>
+        </template>
+    </template>
+</template>
